@@ -61,10 +61,10 @@ OPENAI_API_KEY=your_key_here
 2. Run the API service with Uvicorn once your app entrypoint is configured:
 
 ```bash
-uvicorn app:app --reload
+uvicorn app.main:app --reload
 ```
 
-> Note: the notebook is the current reference implementation. A packaged `app/` module is on the roadmap below.
+> The notebook remains a walkthrough; the same chain is packaged in `app/` (`GET /health`, `POST /chat` with `{"question": "..."}`). Copy `.env.example` to `.env` and set `GOOGLE_API_KEY` before calling `/chat`. Smoke tests need no key: `pip install fastapi httpx pytest && pytest`.
 
 ## Evaluating answers
 
@@ -72,7 +72,7 @@ Pair this project with [rag-eval-lite](https://github.com/Jenilprajapati01/rag-e
 
 ## Roadmap
 
-- [ ] Package the notebook into an `app/` FastAPI module
+- [x] Package the notebook into an `app/` FastAPI module
 - [ ] Multiple document uploads and per-document collections
 - [ ] Conversation memory
 - [ ] Docker support and cloud deployment guide
